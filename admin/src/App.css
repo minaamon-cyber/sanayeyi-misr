@@ -1,0 +1,33 @@
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 230px 1fr; }
+aside { background: #10233e; color: #fff; padding: 24px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 28px; }
+.brand > span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #f59e0b; font-size: 25px; font-weight: 800; }
+.brand div { display: flex; flex-direction: column; }
+.brand small { color: #9fb0c7; margin-top: 2px; }
+nav { display: grid; gap: 7px; }
+nav button { border: 0; background: transparent; color: #cad5e3; text-align: right; padding: 12px 14px; border-radius: 9px; cursor: pointer; }
+nav button.active { background: #1d3b60; color: #fff; }
+nav button b { float: left; background: #e8eef6; color: #27558a; border-radius: 20px; min-width: 24px; text-align: center; }
+main { padding: 28px 32px; min-width: 0; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+header h1 { margin: 3px 0 0; font-size: 25px; }
+header small { color: #7a8799; }
+header input { width: min(360px, 45%); border: 1px solid #dde5ef; background: #fff; border-radius: 9px; padding: 11px 14px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.stats article { background: #fff; border: 1px solid #edf0f5; border-radius: 12px; padding: 18px; display: flex; align-items: center; gap: 13px; box-shadow: 0 4px 16px rgba(27, 52, 85, .04); }
+.stats article div { display: flex; flex-direction: column; }
+.stats strong { font-size: 28px; }
+.stats small { color: #7b8798; }
+.icon { width: 45px; height: 45px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; }
+.icon.blue { background: #eaf2ff; color: #3b82f6; }.icon.green { background: #e8f7ef; color: #22a06b; }.icon.orange { background: #fff3df; color: #ea9b25; }.icon.red { background: #feeceb; color: #ef5b50; }
+.panel { background: #fff; border: 1px solid #edf0f5; border-radius: 12px; box-shadow: 0 4px 16px rgba(27, 52, 85, .04); overflow: hidden; }
+.panel-title { height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid #edf0f5; }
+.panel-title h2 { font-size: 17px; margin: 0; }.panel-title button { border: 0; background: transparent; color: #1769aa; cursor: pointer; }
+.table-wrap { overflow-x: auto; }table { width: 100%; border-collapse: collapse; }th, td { padding: 13px 16px; border-bottom: 1px solid #eef1f5; text-align: right; font-size: 14px; }th { color: #758195; background: #fafbfc; font-weight: 600; }td small { display: block; color: #8a96a6; direction: ltr; text-align: right; }
+select { max-width: 150px; border: 1px solid #dde5ef; border-radius: 7px; background: #fff; padding: 7px 8px; }
+.badge { border-radius: 20px; padding: 5px 9px; font-size: 12px; }.badge.ok { background: #e7f7ef; color: #1d8e60; }.badge.pending { background: #fff2d8; color: #bd7810; }
+.approve, .stop { border: 0; border-radius: 7px; padding: 7px 10px; cursor: pointer; }.approve { background: #e7f7ef; color: #18845a; }.stop { background: #feeceb; color: #c94b42; }
+.toast { position: fixed; left: 24px; bottom: 24px; background: #17365d; color: #fff; padding: 12px 16px; border-radius: 9px; z-index: 10; }.toast button { color: #fff; border: 0; background: transparent; margin-right: 12px; cursor: pointer; }
+.empty { text-align: center; color: #8a96a6; padding: 40px; }
+@media (max-width: 900px) { .app-shell { grid-template-columns: 76px 1fr; } aside { padding-inline: 9px; }.brand div, nav button b { display: none; }.brand { padding-inline: 6px; } nav button { text-align: center; }main { padding: 20px 16px; }.stats { grid-template-columns: repeat(2, 1fr); }header input { width: 48%; } }
+@media (max-width: 560px) { .app-shell { grid-template-columns: 1fr; } aside { position: fixed; bottom: 0; right: 0; left: 0; height: 64px; z-index: 20; padding: 8px 12px; }.brand { display: none; }nav { grid-template-columns: repeat(3, 1fr); }nav button { text-align: center; }.stats { grid-template-columns: 1fr 1fr; }main { padding: 16px 12px 82px; }header { align-items: flex-start; }header input { width: 48%; } }

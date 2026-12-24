@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+backend/sanayeyi_misr.db
+admin/node_modules/
+admin/dist/
