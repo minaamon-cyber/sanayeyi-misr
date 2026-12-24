@@ -368,3 +368,48 @@ def create_communication(request_id: int, payload: CommunicationCreate):
     result = {"id": communication.id, "channel": communication.channel, "result": communication.result}
     session.close()
     return result
+
+
+@app.get("/api/customers/{phone}/requests")
+def customer_requests(phone: str):
+    session = db()
+    user = session.query(User).filter(User.phone == phone).first()
+    if not user:
+        session.close()
+        return []
+    customer = session.query(Customer).filter(Customer.user_id == user.id).first()
+    if not customer:
+        session.close()
+        return []
+    items = session.query(ServiceRequest).filter(ServiceRequest.customer_id == customer.id).order_by(
+        ServiceRequest.created_at.desc()
+    ).all()
+    output = [serialize_request(session, item) for item in items]
+    for item in output:
+        item.pop("customer_phone", None)
+        item.pop("address", None)
+        item.pop("customer_name", None)
+        item.pop("craftsman_name", None)
+    session.close()
+    return output
+
+
+@app.get("/api/craftsmen/{craftsman_id}/requests")
+def craftsman_requests(craftsman_id: int):
+    session = db()
+    craftsman = session.get(Craftsman, craftsman_id)
+    if not craftsman or not craftsman.approved:
+        session.close()
+        raise HTTPException(403, "الصنايعي غير معتمد")
+    items = session.query(ServiceRequest).filter(
+        ServiceRequest.assigned_craftsman_id == craftsman_id
+    ).order_by(ServiceRequest.created_at.desc()).all()
+    output = []
+    for item in items:
+        data = serialize_request(session, item)
+        data.pop("customer_phone", None)
+        data.pop("address", None)
+        data.pop("craftsman_name", None)
+        output.append(data)
+    session.close()
+    return output

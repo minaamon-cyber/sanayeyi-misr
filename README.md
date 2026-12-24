@@ -27,3 +27,13 @@ docker compose up --build
 cd backend
 ../.venv/bin/pytest -q
 ```
+
+## تطبيق Android
+
+```bash
+cd mobile
+npm install
+npm run android
+```
+
+على محاكي Android استخدم عنوان API الافتراضي `http://10.0.2.2:8000`. لجهاز فعلي استخدم عنوان IP الخاص بالكمبيوتر في متغير `EXPO_PUBLIC_API_URL`.
