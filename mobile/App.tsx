@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Alert,
   ScrollView,
@@ -68,7 +68,6 @@ function CustomerScreen({ onBack }: { onBack: () => void }) {
   const [profession, setProfession] = useState('');
   const [description, setDescription] = useState('');
   const [requests, setRequests] = useState<any[]>([]);
-  const [submittedPhone, setSubmittedPhone] = useState('');
 
   async function submit() {
     if (!name.trim() || !phone.trim() || !governorate.trim() || !area.trim() || !address.trim() || !profession.trim() || !description.trim()) {
@@ -82,25 +81,19 @@ function CustomerScreen({ onBack }: { onBack: () => void }) {
         body: JSON.stringify({ name, phone, governorate, area, address, profession, description }),
       });
       if (!response.ok) throw new Error();
-      setSubmittedPhone(phone);
+      const request = await response.json();
+      setRequests((current) => [{
+        id: request.id,
+        request_number: request.request_number,
+        profession: request.profession,
+        status: request.status,
+      }, ...current]);
       setName(''); setPhone(''); setGovernorate(''); setArea(''); setAddress(''); setProfession(''); setDescription('');
       Alert.alert('تم إرسال الطلب', 'سيتم التواصل معك بواسطة فريق صنايعي مصر');
     } catch {
       Alert.alert('تعذر إرسال الطلب', 'تأكد من الاتصال بالخادم وحاول مرة أخرى');
     }
   }
-
-  async function loadRequests() {
-    if (!submittedPhone) return;
-    try {
-      const response = await fetch(`${API}/api/customers/${submittedPhone}/requests`);
-      setRequests(await response.json());
-    } catch {
-      setRequests([]);
-    }
-  }
-
-  useEffect(() => { loadRequests(); }, [submittedPhone]);
 
   return (
     <View style={styles.screen}>
